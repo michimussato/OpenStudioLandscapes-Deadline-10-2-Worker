@@ -534,6 +534,9 @@ def compose_worker_runner(
             **copy.deepcopy(ports_dict),
             **copy.deepcopy(volumes_dict),
             "command": deadline_command_compose_worker_runner_10_2,
+            # privileged is required for now by:
+            # - bwrap/bubblewrap
+            "privileged": True,
         }
 
         docker_dict["services"][service_name] = copy.deepcopy(service)
