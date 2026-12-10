@@ -500,7 +500,7 @@ def compose_worker_runner(
                     *_volume_relative,
                     *config_engine.global_bind_volumes,
                     *CONFIG.local_bind_volumes,
-                    *config_engine.openstudiolandscapes__rez_config.REZ_PACKAGES_PATH_VOL,
+                    # *config_engine.openstudiolandscapes__rez_config.REZ_PACKAGES_PATH_VOL if config_engine.openstudiolandscapes__rez_config.enable,
                 }
             )
         }
@@ -528,7 +528,7 @@ def compose_worker_runner(
                 "TZ": config_engine.tz,
                 **config_engine.global_environment_variables,
                 **CONFIG.local_environment_variables,
-                **config_engine.openstudiolandscapes__rez_config.REZ_ENVIRONMENT,
+                # **config_engine.openstudiolandscapes__rez_config.REZ_ENVIRONMENT if config_engine.openstudiolandscapes__rez_config.enable,
             },
             **copy.deepcopy(network_dict),
             **copy.deepcopy(ports_dict),
