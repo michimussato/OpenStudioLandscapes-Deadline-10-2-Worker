@@ -516,7 +516,37 @@ def compose_worker_runner(
             # "hostname": host_name,
             # user: "${UID}:${GID}"
             # => map to user:user (1000:1000)
-            "user": "1000:1000",
+            # "user": "1000:1000",
+            # with 1000:1000
+            # deadline-10-2-worker.2026-01-21_17-22-54__seasoned-jelly-wholesale-mixer        | Exception on Startup: System.UnauthorizedAccessException: Access to the path '/Thinkbox/Deadline10' is denied.
+            # deadline-10-2-worker.2026-01-21_17-22-54__seasoned-jelly-wholesale-mixer        |  ---> System.IO.IOException: Permission denied
+            # deadline-10-2-worker.2026-01-21_17-22-54__seasoned-jelly-wholesale-mixer        |    --- End of inner exception stack trace ---
+            # deadline-10-2-worker.2026-01-21_17-22-54__seasoned-jelly-wholesale-mixer        |    at System.IO.FileSystem.CreateDirectory(String fullPath)
+            # deadline-10-2-worker.2026-01-21_17-22-54__seasoned-jelly-wholesale-mixer        |    at System.IO.Directory.CreateDirectory(String path)
+            # deadline-10-2-worker.2026-01-21_17-22-54__seasoned-jelly-wholesale-mixer        |    at Deadline.Configuration.DeadlineConfig.i(String dfu)
+            # deadline-10-2-worker.2026-01-21_17-22-54__seasoned-jelly-wholesale-mixer        |    at Deadline.Configuration.DeadlineConfig.CheckConfigFile(Boolean allUsers)
+            # deadline-10-2-worker.2026-01-21_17-22-54__seasoned-jelly-wholesale-mixer        |    at Deadline.Configuration.DeadlineConfig.GetIniFileSetting(String key, String defaultValue, Boolean errorOnNoConfig)
+            # deadline-10-2-worker.2026-01-21_17-22-54__seasoned-jelly-wholesale-mixer        |    at Deadline.DeadlinePythonRuntime.ResolvePythonVersion(DeadlineApplication application, String commandLineArgument)
+            # deadline-10-2-worker.2026-01-21_17-22-54__seasoned-jelly-wholesale-mixer        |    at DeadlineSlave.DeadlineSlaveAppStartup.Main(String[] args)
+            # deadline-10-2-worker.2026-01-21_17-22-54__seasoned-jelly-wholesale-mixer        |
+            # deadline-10-2-worker.2026-01-21_17-22-54__seasoned-jelly-wholesale-mixer        | Deadline Worker will now exit.
+            # deadline-10-2-worker.2026-01-21_17-22-54__seasoned-jelly-wholesale-mixer        | Worker - Final cleanup
+            # deadline-10-2-worker.2026-01-21_17-22-54__seasoned-jelly-wholesale-mixer        | Worker - Error setting Worker offline: Access to the path '/Thinkbox/Deadline10' is denied. (System.UnauthorizedAccessException)
+            # deadline-10-2-worker.2026-01-21_17-22-54__seasoned-jelly-wholesale-mixer        |    at System.IO.FileSystem.CreateDirectory(String fullPath)
+            # deadline-10-2-worker.2026-01-21_17-22-54__seasoned-jelly-wholesale-mixer        |    at System.IO.Directory.CreateDirectory(String path)
+            # deadline-10-2-worker.2026-01-21_17-22-54__seasoned-jelly-wholesale-mixer        |    at Deadline.Configuration.DeadlineConfig.i(String dfu)
+            # deadline-10-2-worker.2026-01-21_17-22-54__seasoned-jelly-wholesale-mixer        |    at Deadline.Configuration.DeadlineConfig.CheckConfigFile(Boolean allUsers)
+            # deadline-10-2-worker.2026-01-21_17-22-54__seasoned-jelly-wholesale-mixer        |    at Deadline.Configuration.DeadlineConfig.GetIniFileSetting(String key, String defaultValue, Boolean errorOnNoConfig)
+            # deadline-10-2-worker.2026-01-21_17-22-54__seasoned-jelly-wholesale-mixer        |    at Deadline.Configuration.DeadlineConfig.GetRegion()
+            # deadline-10-2-worker.2026-01-21_17-22-54__seasoned-jelly-wholesale-mixer        |    at Deadline.Applications.DeadlineApplicationManager.a()
+            # deadline-10-2-worker.2026-01-21_17-22-54__seasoned-jelly-wholesale-mixer        |    at Deadline.Applications.DeadlineApplicationManager..ctor(DeadlineApplication applicationType, String region)
+            # deadline-10-2-worker.2026-01-21_17-22-54__seasoned-jelly-wholesale-mixer        |    at Deadline.Slaves.SlaveManager..ctor()
+            # deadline-10-2-worker.2026-01-21_17-22-54__seasoned-jelly-wholesale-mixer        |    at Deadline.Slaves.SlaveManager.GetInstance()
+            # deadline-10-2-worker.2026-01-21_17-22-54__seasoned-jelly-wholesale-mixer        |    at DeadlineSlave.DeadlineSlaveApp.c()
+            # deadline-10-2-worker.2026-01-21_17-22-54__seasoned-jelly-wholesale-mixer        |    at DeadlineSlave.DeadlineSlaveApp.Exit(Int32 exitCode, String slaveConfigName, Boolean silent)
+            # deadline-10-2-worker.2026-01-21_17-22-54__seasoned-jelly-wholesale-mixer        | ---------- Inner Stack Trace (System.IO.IOException) ----------
+            # deadline-10-2-worker.2026-01-21_17-22-54__seasoned-jelly-wholesale-mixer        |
+            # deadline-10-2-worker.2026-01-21_17-22-54__seasoned-jelly-wholesale-mixer        | Worker - Shutdown complete
             "domainname": config_engine.openstudiolandscapes__domain_lan,
             "restart": DockerComposePolicies.RESTART_POLICY.ALWAYS.value,
             # "image": "${DOT_OVERRIDES_REGISTRY_NAMESPACE:-docker.io/openstudiolandscapes}/%s:%s"
