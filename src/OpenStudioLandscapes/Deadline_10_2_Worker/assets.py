@@ -514,6 +514,9 @@ def compose_worker_runner(
             # https://forums.docker.com/t/docker-compose-set-container-name-and-hostname-dynamicaly/138259/2
             # https://shantanoo-desai.github.io/posts/technology/hostname-docker-container/
             # "hostname": host_name,
+            # user: "${UID}:${GID}"
+            # => map to user:user (1000:1000)
+            "user": "1000:1000",
             "domainname": config_engine.openstudiolandscapes__domain_lan,
             "restart": DockerComposePolicies.RESTART_POLICY.ALWAYS.value,
             # "image": "${DOT_OVERRIDES_REGISTRY_NAMESPACE:-docker.io/openstudiolandscapes}/%s:%s"
