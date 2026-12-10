@@ -547,6 +547,9 @@ def compose_worker_runner(
             # deadline-10-2-worker.2026-01-21_17-22-54__seasoned-jelly-wholesale-mixer        | ---------- Inner Stack Trace (System.IO.IOException) ----------
             # deadline-10-2-worker.2026-01-21_17-22-54__seasoned-jelly-wholesale-mixer        |
             # deadline-10-2-worker.2026-01-21_17-22-54__seasoned-jelly-wholesale-mixer        | Worker - Shutdown complete
+            #
+            # Todo
+            #  - [ ] REALLY fix permission isssues
             "domainname": config_engine.openstudiolandscapes__domain_lan,
             "restart": DockerComposePolicies.RESTART_POLICY.ALWAYS.value,
             # "image": "${DOT_OVERRIDES_REGISTRY_NAMESPACE:-docker.io/openstudiolandscapes}/%s:%s"
